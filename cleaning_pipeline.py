@@ -112,3 +112,27 @@ def transform_features(transformer, frame: pd.DataFrame, target: str = "price") 
     values = transformer.transform(X)
     names = transformer.get_feature_names_out()
     return pd.DataFrame(values, columns=names, index=frame.index)
+
+
+def fit_iqr_bounds(train_df: pd.DataFrame, target: str = "price", factor: float = 1.5):
+    """Learn IQR clipping limits from training predictors only."""
+    bounds = {}
+    for col in train_df.select_dtypes(include=["number"]).columns:
+        if col == target:
+            continue
+        q1, q3 = train_df[col].quantile([0.25, 0.75])
+        spread = q3 - q1
+        if pd.notna(spread) and spread > 0:
+            bounds[col] = (float(q1 - factor * spread), float(q3 + factor * spread))
+    return bounds
+
+def apply_iqr_bounds(frame: pd.DataFrame, bounds: dict) -> tuple[pd.DataFrame, dict]:
+    """Cap potential numeric predictor outliers using training-only IQR limits."""
+    out = frame.copy()
+    report = {}
+    for col, (low, high) in bounds.items():
+        if col in out.columns:
+            mask = out[col].notna() & ((out[col] < low) | (out[col] > high))
+            report[col] = int(mask.sum())
+            out[col] = out[col].clip(lower=low, upper=high)
+    return out, report
