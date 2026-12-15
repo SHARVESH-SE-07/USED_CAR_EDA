@@ -38,7 +38,7 @@ The notebook prints and saves the actual row counts at runtime. No row counts ar
 Open `cleaning_log.csv` after running the notebook to see the exact counts for your dataset.
 
 ## Avoiding data leakage
-The notebook splits the cleaned data into train and test sets before fitting imputers, one-hot encoders, or scalers. These preprocessing steps are fitted on training predictors only. The test set is transformed using the fitted training transformer.
+The notebook splits the cleaned data into train and test sets before learning IQR limits, imputers, one-hot encoders, or scalers. IQR clipping limits and all preprocessing statistics are learned from training predictors only. The test set is transformed using those training-fitted rules.
 
 ## Run in Google Colab
 1. Open `data_cleaning_feature_engineering.ipynb` in Colab.
