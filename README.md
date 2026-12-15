@@ -34,6 +34,7 @@ The notebook prints and saves the actual row counts at runtime. No row counts ar
 | Standardise column names | Raw input count | Same as input | 0 |
 | Remove exact duplicate rows | Calculated at runtime | Calculated at runtime | Calculated at runtime |
 | Drop rows with missing/invalid target price | Calculated at runtime | Calculated at runtime | Calculated at runtime |
+| IQR cap numeric predictor outliers (training-fitted) | Cleaned row count | Same as cleaned row count | 0 |
 
 Open `cleaning_log.csv` after running the notebook to see the exact counts for your dataset.
 
