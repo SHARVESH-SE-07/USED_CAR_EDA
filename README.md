@@ -1,18 +1,54 @@
-# Used Car Listings — Exploratory Data Analysis (EDA)
+# Used Car Listings — EDA, Data Cleaning & Feature Engineering
 
-This project explores a used-car listings dataset before modelling. It includes dataset inspection, missing-value analysis, summary statistics, category counts, seven visualizations, five evidence-based insights, and three follow-up questions.
+This repository contains Task 1 (EDA) and Task 2 (data cleaning and feature engineering).
 
 ## Dataset
-The notebook downloads the public [Craigslist Cars & Trucks dataset by Austin Reese](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data) using `kagglehub`, unless a local `used_car_listings.csv` is present. It contains well over 1,000 records and represents US listings, not the Indian used-car market. Check the dataset page for current licensing and attribution terms before redistribution.
+- Primary input: `used_car_listings.csv`, when supplied in the task files.
+- Fallback: [Craigslist Cars & Trucks — Austin Reese (Kaggle)](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data).
+- The Task 1 notebook documents the dataset as CC0 Public Domain; verify the current Kaggle licence page before redistribution.
+- Geography: US vehicle listings; findings should not be generalized to India's used-car market.
 
-## Run
-1. Open `used_car_eda.ipynb` in Google Colab or Jupyter.
-2. Optionally upload `used_car_listings.csv` to use your own task dataset.
-3. Run all cells from top to bottom.
-4. Review actual output values before submitting your report.
+## Task 2 files
+- `data_cleaning_feature_engineering.ipynb` — complete Google Colab/Jupyter workflow.
+- `cleaning_pipeline.py` — reusable cleaning, feature engineering, encoding, and scaling functions.
+- `clean_used_cars.csv` — generated when the notebook is run.
+- `used_cars_encoded_scaled.csv` — generated model-ready training features and target.
+- `cleaning_log.csv` — generated row-count log.
 
-## Visualizations
-Price histogram and box plot, manufacturer count bar chart, odometer-versus-price scatter plot, numeric correlation heatmap, fuel-type bar chart, and median price by transmission.
+## Cleaning decisions
+1. Standardise column names and trim/lowercase categorical text to resolve inconsistent labels.
+2. Remove exact duplicate rows because they repeat the same observation.
+3. Convert price, year, and odometer to numeric values; malformed values become missing.
+4. Treat non-positive prices, implausible vehicle years, and negative odometer values as invalid.
+5. Drop rows with missing/invalid price because price is the modelling target. Other missing predictors are retained and imputed using training-set median (numeric) or most-frequent (categorical) values.
+6. Potential extreme values are not automatically dropped: they may represent genuine vehicles. Clearly invalid values are marked missing. Numeric predictors are standard-scaled and categorical predictors one-hot encoded.
 
-## Interpretation
-Correlation describes association; it does not establish cause and effect. The dataset is observational and may contain missing values, outliers, and reporting inconsistencies.
+## Feature engineering
+The pipeline creates applicable features including vehicle_age, age_group, mileage_per_year, model_text_length, listing_month, listing_year, and listing_weekday. Feature creation depends on source columns being available.
+
+## Cleaning log
+The notebook prints and saves the actual row counts at runtime. No row counts are hard-coded or fabricated.
+
+| Step | Rows before | Rows after | Rows removed |
+|---|---:|---:|---:|
+| Standardise column names | Raw input count | Same as input | 0 |
+| Remove exact duplicate rows | Calculated at runtime | Calculated at runtime | Calculated at runtime |
+| Drop rows with missing/invalid target price | Calculated at runtime | Calculated at runtime | Calculated at runtime |
+
+Open `cleaning_log.csv` after running the notebook to see the exact counts for your dataset.
+
+## Avoiding data leakage
+The notebook splits the cleaned data into train and test sets before fitting imputers, one-hot encoders, or scalers. These preprocessing steps are fitted on training predictors only. The test set is transformed using the fitted training transformer.
+
+## Run in Google Colab
+1. Open `data_cleaning_feature_engineering.ipynb` in Colab.
+2. Upload `used_car_listings.csv` if your task supplied it. Otherwise, the notebook downloads the public Kaggle dataset.
+3. Keep `cleaning_pipeline.py` in the same Colab working directory (upload it beside the notebook).
+4. Select **Runtime → Run all**.
+5. Download the generated CSV files and inspect the cleaning log.
+
+## Dependencies
+`pandas`, `numpy`, `scikit-learn`, and `kagglehub`.
+
+## Task 1 — EDA
+See `used_car_eda.ipynb` for exploratory analysis and visualizations.
