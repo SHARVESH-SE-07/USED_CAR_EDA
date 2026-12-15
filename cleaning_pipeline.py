@@ -36,8 +36,10 @@ def clean_used_cars(data: pd.DataFrame, current_year: int | None = None):
     record("Remove exact duplicate rows", before)
 
     # Standardise common text categories. Missing labels remain missing for explicit imputation.
+    before = len(df)
     for col in df.select_dtypes(include=["object", "string", "category"]).columns:
         df[col] = _normalise_labels(df[col])
+    record("Normalise categorical labels and whitespace", before)
 
     # Convert common numeric columns safely; malformed strings become NaN.
     for col in ("price", "year", "odometer"):
@@ -52,6 +54,7 @@ def clean_used_cars(data: pd.DataFrame, current_year: int | None = None):
         df.loc[(df["year"] < 1900) | (df["year"] > year_now + 1), "year"] = np.nan
     if "odometer" in df.columns:
         df.loc[df["odometer"] < 0, "odometer"] = np.nan
+    record("Convert numeric types and mark invalid values missing", len(df))
 
     # Price is the intended modelling target; records without it cannot train/evaluate a price model.
     if "price" in df.columns:
@@ -62,7 +65,9 @@ def clean_used_cars(data: pd.DataFrame, current_year: int | None = None):
     # Convert date-like columns when present.
     date_col = next((c for c in ("posting_date", "date", "listed_date", "created_at") if c in df.columns), None)
     if date_col:
+        before = len(df)
         df[date_col] = pd.to_datetime(df[date_col], errors="coerce", utc=True)
+        record("Parse listing date", before)
 
     # At least four engineered features, when their source columns exist.
     if "year" in df.columns:
@@ -77,6 +82,8 @@ def clean_used_cars(data: pd.DataFrame, current_year: int | None = None):
         df["listing_month"] = df[date_col].dt.month
         df["listing_year"] = df[date_col].dt.year
         df["listing_weekday"] = df[date_col].dt.dayofweek
+
+    record("Create engineered features", len(df))
 
     # Drop raw free-text/identifier columns that are not useful for a general tabular model.
     for col in ("url", "image_url", "description", "posting_date", "date", "listed_date", "created_at"):
