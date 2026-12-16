@@ -14,7 +14,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 def _normalise_labels(series: pd.Series) -> pd.Series:
     """Trim whitespace, standardise case, and convert null-like text to missing."""
-    values = series.astype("string").str.strip().str.replace(r"\\s+", " ", regex=True)
+    values = series.astype("string").str.strip().str.replace(r"\s+", " ", regex=True)
     return values.str.lower().replace(
         {"": pd.NA, "nan": pd.NA, "none": pd.NA, "null": pd.NA, "<na>": pd.NA}
     )
