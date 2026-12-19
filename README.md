@@ -105,6 +105,12 @@ The notebook splits the cleaned data into train and test sets before learning IQ
 - Held-out test results: Mean baseline MAE 33.928 lakh / RMSE 43.742 lakh / R² -0.000; Linear Regression 9.342 / 12.907 / 0.913; Random Forest 7.088 / 9.757 / 0.950.
 - Random Forest is the preferred model for this synthetic practice dataset. It must not be used to value real properties.
 
+## Task 5 — Customer Segmentation and Data Story
+
+- **Notebook:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/task5_customer_segmentation.ipynb
+- **One-page data story and methodology:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/README_task5.md
+- Official inputs: `online_store_transactions.csv` and `customers_profile.csv` from the VirtualWorks Task 5 ZIP; upload both in Colab when prompted.
+
 ## Dependencies
 Task 2: `pandas`, `numpy`, `scikit-learn`, and `kagglehub`.  
 Task 3: `pandas`, `numpy`, `matplotlib`, `scipy`, `statsmodels`, `pypdf`, and `requests`.
