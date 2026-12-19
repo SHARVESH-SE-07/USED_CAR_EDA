@@ -97,6 +97,14 @@ The notebook splits the cleaned data into train and test sets before learning IQ
 4. Select **Runtime → Run all**.
 5. Download the generated CSV files and inspect the cleaning log.
 
+## Task 4 — House Price Prediction (Regression)
+
+- **Notebook:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/task4_house_price_prediction.ipynb
+- **Task 4 README and results:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/README_task4.md
+- Dataset: official synthetic `house_prices_pune.csv` from the VirtualWorks Task 4 ZIP. Upload it to the Colab session when prompted; it is not stored in this repository.
+- Held-out test results: Mean baseline MAE 33.928 lakh / RMSE 43.742 lakh / R² -0.000; Linear Regression 9.342 / 12.907 / 0.913; Random Forest 7.088 / 9.757 / 0.950.
+- Random Forest is the preferred model for this synthetic practice dataset. It must not be used to value real properties.
+
 ## Dependencies
 Task 2: `pandas`, `numpy`, `scikit-learn`, and `kagglehub`.  
 Task 3: `pandas`, `numpy`, `matplotlib`, `scipy`, `statsmodels`, `pypdf`, and `requests`.
