@@ -1,5 +1,13 @@
 # Used Car Listings — EDA, Data Cleaning & Feature Engineering
 
+## Working submission links
+- **GitHub repository (main submission link):** https://github.com/SHARVESH-SE-07/USED_CAR_EDA
+- **Task 1 — EDA notebook:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/used_car_eda.ipynb
+- **Task 2 — Data cleaning notebook:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/data_cleaning_feature_engineering.ipynb
+- **Task 2 — Reusable Python pipeline:** https://github.com/SHARVESH-SE-07/USED_CAR_EDA/blob/main/cleaning_pipeline.py
+- **Open Task 2 notebook in Google Colab:** https://colab.research.google.com/github/SHARVESH-SE-07/USED_CAR_EDA/blob/main/data_cleaning_feature_engineering.ipynb
+
+
 This repository contains Task 1 (EDA) and Task 2 (data cleaning and feature engineering).
 
 ## Dataset
